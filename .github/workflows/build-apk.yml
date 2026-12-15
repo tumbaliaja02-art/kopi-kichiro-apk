@@ -9,11 +9,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - uses: actions/setup-java@v4
+          node-version: '22'
+      - uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -23,24 +23,21 @@ jobs:
         run: npx cap add android
       - name: Set app icon and sync
         run: |
+          rm -rf android/app/src/main/res/mipmap-anydpi*
           python3 -m pip install pillow || true
           python3 - << 'PYEOF'
           import os
-          try:
-              from PIL import Image
-              src = 'www/icon-512.png'
-              sizes = {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192}
-              res = 'android/app/src/main/res'
-              if os.path.exists(src):
-                  im = Image.open(src).convert('RGBA')
-                  for d, sz in sizes.items():
-                      folder = os.path.join(res, f'mipmap-{d}')
-                      os.makedirs(folder, exist_ok=True)
-                      resized = im.resize((sz, sz), Image.LANCZOS)
-                      resized.save(os.path.join(folder, 'ic_launcher.png'))
-                      resized.save(os.path.join(folder, 'ic_launcher_round.png'))
-          except Exception as e:
-              print('Skip icon resize:', e)
+          from PIL import Image
+          src = 'www/icon-512.png'
+          sizes = {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192}
+          res = 'android/app/src/main/res'
+          im = Image.open(src).convert('RGBA')
+          for d, sz in sizes.items():
+              folder = os.path.join(res, f'mipmap-{d}')
+              os.makedirs(folder, exist_ok=True)
+              resized = im.resize((sz, sz), Image.LANCZOS)
+              resized.save(os.path.join(folder, 'ic_launcher.png'))
+              resized.save(os.path.join(folder, 'ic_launcher_round.png'))
           PYEOF
           npx cap sync android
       - name: Build Debug APK
@@ -49,7 +46,7 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: kopi-kichiro-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
