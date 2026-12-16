@@ -17,6 +17,12 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+      - name: Use fixed debug keystore
+        run: |
+          if [ -f signing/debug.keystore ]; then
+            mkdir -p ~/.android
+            cp signing/debug.keystore ~/.android/debug.keystore
+          fi
       - name: Install dependencies
         run: npm install
       - name: Add Android platform
