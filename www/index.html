@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Kopi Kichiro</title>
-<meta name="theme-color" content="#191919">
+<meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{color-scheme:dark;--g:#465242;--gl:#6E7B68;--bg:#191919;--card:#222421;--field:#2A2D29;--soft:#2B2E2A;--tint:#303730;--ink:#E0DCD1;--mut:#9AA095;--line:#3A3F37;--hair:#2F332D;--red:#E08A76;--redbg:#3A2622}
+:root{color-scheme:dark;--g:#465242;--gl:#6E7B68;--bg:#000000;--card:#121312;--field:#1A1C19;--soft:#1B1D1A;--tint:#232B22;--ink:#E0DCD1;--mut:#9AA095;--line:#2C302A;--hair:#222521;--red:#E08A76;--redbg:#3A2622}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px 'DM Sans',system-ui,sans-serif}
 .disp{font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;font-weight:700}
-main{max-width:520px;margin:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 18px 40px;display:flex;flex-direction:column;gap:16px}
+main{max-width:520px;margin:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(98px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
 input,button{font:inherit}
 input{min-width:0;height:48px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-weight:500;color:var(--ink);background:var(--field)}
 input::placeholder{color:#7F8679;opacity:1}
@@ -32,10 +32,12 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .hero .pair div{flex:1;border-radius:16px;background:rgba(224,220,209,.14);padding:10px 14px}
 .hero small{display:block;font-size:12px;opacity:.75}
 .hero .pair b{font-size:18px}
-.tabs{display:flex;gap:8px}
-.tabs button{flex:1;height:46px;padding:0 4px;border-radius:14px;background:var(--card);color:#B9B5A9;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;outline:none}
-.tabs button svg{width:18px;height:18px}
-.tabs .on{background:var(--g);color:var(--ink)}
+.nav-scrim{position:fixed;left:0;right:0;bottom:0;height:calc(96px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,#000000 42%,rgba(0,0,0,.82) 72%,rgba(0,0,0,0));pointer-events:none;z-index:14}
+.tabs{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(336px,calc(100% - 36px));padding:6px;border-radius:999px;background:#141614;border:1.5px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.92);display:flex;gap:6px;z-index:15}
+.tabs button{flex:1;height:48px;padding:0;border-radius:999px;background:transparent;color:var(--mut);display:grid;place-items:center;outline:none;transition:background .18s,color .18s,transform .08s}
+.tabs button:active{transform:scale(.94)}
+.tabs button svg{width:22px;height:22px}
+.tabs .on{background:var(--ink);color:#141614}
 .card{background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .card h2{margin:0;font-size:20px}
 .row{display:flex;align-items:center;gap:8px}
@@ -52,21 +54,21 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 #products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #products .empty{grid-column:1/-1}
 .item{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:18px}
-#products .item{flex-direction:column;align-items:stretch;justify-content:space-between;gap:10px;padding:12px;background:var(--soft);border:1.5px solid var(--hair);cursor:pointer;user-select:none;transition:transform .08s,background .15s,border-color .15s}
-#products .item:active{transform:scale(.98)}
+#products .item{flex-direction:column;align-items:stretch;justify-content:space-between;min-height:98px;gap:12px;padding:14px;background:var(--soft);border:1.5px solid var(--hair);cursor:pointer;user-select:none;transition:transform .08s,background .15s,border-color .15s}
+#products .item:active{transform:scale(.97)}
 #products .item.on{background:var(--tint);border-color:var(--gl)}
+.ctop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ctop b{flex:1;min-width:0;font-weight:700;line-height:1.2;word-break:break-word;color:var(--ink)}
+.qbadge{flex:none;min-width:28px;height:28px;padding:0 9px;border-radius:999px;background:var(--g);color:var(--ink);font-size:14px;font-weight:700;display:inline-grid;place-items:center}
+.cbot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-height:36px}
+.cbot small{font-size:13px;font-weight:500;color:var(--mut);line-height:1.2}
 .info{flex:1;min-width:0}
 .info b{display:block;font-weight:600;font-size:15px;line-height:1.25;word-break:break-word}
 .info small{display:block;font-size:13px;color:var(--mut);margin-top:4px}
-.qty{display:flex;align-items:center;justify-content:space-between;gap:4px;cursor:default}
-.qty .n{flex:1;min-width:20px;text-align:center;font-weight:700;font-size:19px;color:#7F8679}
-.item.on .n{color:var(--ink)}
-.qb{width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
-.qb svg{width:20px;height:20px;stroke-width:2.4}
-.qb.minus{background:var(--card);color:var(--mut)}
-.item.on .qb.minus{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gl)}
-.qb.plus{width:50px;background:var(--g);color:var(--ink)}
-.qb:active{transform:scale(.94)}
+.qb{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+.qb svg{width:18px;height:18px;stroke-width:2.5}
+.qb.minus{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gl)}
+.qb:active{transform:scale(.92)}
 .wide{height:48px;border-radius:14px;background:var(--g);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px}
 .srow{display:flex;gap:8px;align-items:center}
 .srow input:first-child{flex:1}
@@ -99,7 +101,7 @@ td:first-child{font-weight:500;font-size:15px}
 .xl b{color:var(--red);font-weight:700;white-space:nowrap}
 #dlg{position:fixed;inset:0;background:rgba(0,0,0,.62);display:grid;place-items:center;z-index:20;padding:24px}
 .dlgbox{background:var(--card);border-radius:24px;padding:20px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:16px;font-weight:600;line-height:1.4}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#191919;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:30;max-width:90%;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#000000;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:30;max-width:90%;text-align:center}
 .datep.libur{background:var(--redbg);border-color:var(--red);color:var(--red)}
 .chip.libur{background:var(--redbg);color:var(--red)}
 .chip.libur button{background:rgba(224,138,118,.2);color:var(--red)}
@@ -129,7 +131,7 @@ td:first-child{font-weight:500;font-size:15px}
   <div class="top">
     <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9zM16 10h1.5a2 2 0 0 1 0 4H16M8 3v2M12 3v2"/></svg></div>
     <h1 class="disp">Kopi Kichiro</h1>
-    <label class="datep"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span id="dateTxt"></span><input id="date" type="date"></label>
+    <button type="button" id="mainDateBtn" class="datep" style="color:var(--ink)" onclick="openCal('main')"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span id="dateTxt"></span></button><input id="date" type="hidden">
   </div>
 
   <div class="hero">
@@ -139,12 +141,13 @@ td:first-child{font-weight:500;font-size:15px}
     <div class="pair"><div><small>Cash</small><b id="cashTot">Rp0</b></div><div><small>QRIS</small><b id="qrisTot">Rp0</b></div></div>
   </div>
 
-  <div class="tabs">
-    <button class="on" data-t="jual"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.76L19 8H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg><span>Jual</span></button>
-    <button data-t="stok"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/></svg><span>Stok</span></button>
-    <button data-t="laporan"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Laporan</span></button>
-    <button data-t="rekap"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><path d="M4 7v10a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2z"/><circle cx="16" cy="14" r="1.2"/></svg><span>Rekap</span></button>
-  </div>
+  <div class="nav-scrim" aria-hidden="true"></div>
+  <nav class="tabs" aria-label="Navigasi utama">
+    <button class="on" data-t="jual" aria-label="Jual" title="Jual"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.76L19 8H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg></button>
+    <button data-t="stok" aria-label="Stok" title="Stok"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/></svg></button>
+    <button data-t="laporan" aria-label="Laporan" title="Laporan"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
+    <button data-t="rekap" aria-label="Rekap" title="Rekap"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><path d="M4 7v10a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2z"/><circle cx="16" cy="14" r="1.2"/></svg></button>
+  </nav>
 
   <section id="jual" class="col">
     <div id="bkWarn" class="warn hidden"><span id="bkWarnTxt"></span><button id="bkGo" type="button">Backup</button></div>
@@ -177,7 +180,7 @@ td:first-child{font-weight:500;font-size:15px}
   <section id="laporan" class="col hidden">
     <div class="card" style="gap:14px">
       <div class="rhead"><h2 class="disp">Hasil penjualan</h2>
-        <label class="datep"><span id="rDateTxt"></span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><input id="rDate" type="date"></label></div>
+        <button type="button" id="repDateBtn" class="datep" style="color:var(--ink)" onclick="openCal('rep')"><span id="rDateTxt"></span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><input id="rDate" type="hidden"></div>
       <div id="report" class="col" style="gap:14px"></div>
     </div>
     <div class="card">
@@ -269,7 +272,7 @@ function renderSell(){
   const qs=db.qris.filter(q=>q.date===d);
   const cash=db.cash.find(c=>c.date===d);
 
-  $('dateTxt').textContent=fmtD(d);
+  const mainMon=isMon(d);$('dateTxt').textContent=fmtD(d)+(mainMon?' · Libur':'');$('mainDateBtn').classList.toggle('libur',mainMon);
   $('omzet').textContent=rp(sales.reduce((a,s)=>a+s.qty*s.price,0));
   $('cashTot').textContent=rp(cash?cash.amount:0);
   $('qrisTot').textContent=rp(qs.reduce((a,q)=>a+Number(q.amount),0));
@@ -280,16 +283,19 @@ function renderSell(){
   const f=$('search').value.toLowerCase();
   $('products').innerHTML=db.products.filter(p=>p.name.toLowerCase().includes(f)).map(p=>{
     const n=(sales.find(s=>s.pid===p.id)||{}).qty||0;
+    const len=p.name.length;
+    const fs=len<=10?'18px':len<=14?'16px':len<=17?'14.5px':'13.5px';
     return `<div class="item${n?' on':''}" onclick="step(${p.id},1)">
-      <div class="info"><b>${esc(p.name)}</b><small>${rp(p.price)}</small></div>
-      <div class="qty" onclick="event.stopPropagation()"><button class="qb minus" aria-label="Kurangi ${esc(p.name)}" onclick="step(${p.id},-1)" ${n?'':'disabled'}>${MIN}</button><span class="n">${n}</span><button class="qb plus" aria-label="Tambah ${esc(p.name)}" onclick="step(${p.id},1)">${PLUS}</button></div>
+      <div class="ctop"><b style="font-size:${fs}">${esc(p.name)}</b>${n?`<span class="qbadge">${n}</span>`:''}</div>
+      <div class="cbot"><small>${rp(p.price)}</small>${n?`<button class="qb minus" aria-label="Kurangi ${esc(p.name)}" onclick="event.stopPropagation();step(${p.id},-1)">${MIN}</button>`:''}</div>
     </div>`}).join('')||'<div class="empty">Barang tidak ditemukan.</div>';
   renderReport();renderRekap();
 }
 
 function renderReport(){
-  const d=$('rDate').value||bizDate();
-  $('rDateTxt').textContent=fmtD(d);
+  const d=$('rDate').value||bizDate(),mon=isMon(d);
+  $('rDateTxt').textContent=fmtD(d)+(mon?' · Libur':'');
+  $('repDateBtn').classList.toggle('libur',mon);
   const map=new Map();
   db.sales.filter(s=>s.date===d).forEach(s=>{
     const k=s.pid??(s.name+'|'+s.price);
@@ -366,8 +372,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   ['jual','stok','laporan','rekap'].forEach(id=>$(id).classList.toggle('hidden',b.dataset.t!==id));
 });
-$('date').onchange=renderSell;
-$('rDate').onchange=renderReport;
+// custom calendar handles main & report dates
 $('search').oninput=renderSell;
 $('qris').onkeydown=e=>{if(e.key==='Enter')addQris()};
 // custom calendar handles rkDate & exDate
@@ -411,7 +416,7 @@ const isMon=v=>{const p=(v||'').split('-');return p.length===3&&new Date(+p[0],+
 let calMode='rk',calY=2026,calM=11;
 function openCal(mode){
   calMode=mode;
-  const ref=(mode==='ex'?$('exDate').value:bizDate())||bizDate();
+  const ref=(mode==='ex'?$('exDate').value:mode==='main'?day():mode==='rep'?($('rDate').value||bizDate()):bizDate())||bizDate();
   const p=ref.split('-');
   calY=+p[0];calM=+p[1]-1;
   renderCal();
@@ -428,7 +433,7 @@ function renderCal(){
   for(let i=0;i<start;i++)h+='<div></div>';
   const days=new Date(calY,calM+1,0).getDate();
   const today=bizDate();
-  const selSet=calMode==='ex'?new Set([$('exDate').value||bizDate()]):new Set(rkDays());
+  const selSet=calMode==='ex'?new Set([$('exDate').value||bizDate()]):calMode==='main'?new Set([day()]):calMode==='rep'?new Set([$('rDate').value||bizDate()]):new Set(rkDays());
   for(let d=1;d<=days;d++){
     const v=calY+'-'+String(calM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
     const mon=new Date(calY,calM,d).getDay()===1;
@@ -440,6 +445,8 @@ function renderCal(){
 function pickCal(v){
   closeCal();
   if(calMode==='ex'){$('exDate').value=v;renderRekap()}
+  else if(calMode==='main'){$('date').value=v;renderSell()}
+  else if(calMode==='rep'){$('rDate').value=v;renderReport()}
   else{rkAdd(v)}
 }
 $('calDlg').addEventListener('click',e=>{if(e.target.id==='calDlg')closeCal()});
@@ -510,7 +517,7 @@ async function shotRekap(btn){
     const rr=(x,y,w,h,r,f)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fillStyle=f;c.fill()};
     const T=(t,x,y,font,col,al)=>{c.font=font;c.fillStyle=col;c.textAlign=al||'left';c.textBaseline='middle';c.fillText(t,x,y)};
     const fit=(t,font,mw)=>{c.font=font;if(c.measureText(t).width<=mw)return t;while(t.length>1&&c.measureText(t+'…').width>mw)t=t.slice(0,-1);return t+'…'};
-    c.fillStyle='#191919';c.fillRect(0,0,W,H);
+    c.fillStyle='#000000';c.fillRect(0,0,W,H);
     rr(48,48,96,96,28,G);
     rr(72,84,44,34,10,Y);rr(66,119,56,6,3,Y);
     c.strokeStyle=Y;c.lineWidth=6;c.lineCap='round';
@@ -520,7 +527,7 @@ async function shotRekap(btn){
     const per=!rows.length?'Belum ada tanggal dipilih':first===last?fmtD(first):fmtD(first)+' – '+fmtD(last)+' · '+rows.length+' hari';
     T('Rekap Cash & QRIS',168,84,"700 50px "+HF,INK);
     T(per,168,128,"500 28px "+F,MUT);
-    rr(48,190,984,cardH,48,'#222421');
+    rr(48,190,984,cardH,48,'#121312');
     let y=230;
     T('Total per hari',X,y+35,"700 40px "+HF,INK);
     y+=70;
@@ -557,7 +564,7 @@ async function shotRekap(btn){
     y+=116;
     [['TOTAL PENGELUARAN',(tp?'-':'')+rp(tp)],['TOTAL QRIS',rp(tq)]].forEach(([lb,v],i)=>{
       if(i)y+=104;
-      rr(X,y,CW,88,24,'#2B2E2A');
+      rr(X,y,CW,88,24,'#1B1D1A');
       T(lb,X+28,y+44,"700 24px "+F,INK);
       T(v,X+CW-28,y+44,"700 34px "+HF,INK,'right');
     });
@@ -645,7 +652,7 @@ async function shotReport(btn){
     const rr=(x,y,w,h,r,f)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fillStyle=f;c.fill()};
     const T=(t,x,y,font,col,al)=>{c.font=font;c.fillStyle=col;c.textAlign=al||'left';c.textBaseline='middle';c.fillText(t,x,y)};
     const fit=(t,font,mw)=>{c.font=font;if(c.measureText(t).width<=mw)return t;while(t.length>1&&c.measureText(t+'…').width>mw)t=t.slice(0,-1);return t+'…'};
-    c.fillStyle='#191919';c.fillRect(0,0,W,H);
+    c.fillStyle='#000000';c.fillRect(0,0,W,H);
     rr(48,48,96,96,28,G);
     rr(72,84,44,34,10,Y);rr(66,119,56,6,3,Y);
     c.strokeStyle=Y;c.lineWidth=6;c.lineCap='round';
@@ -653,7 +660,7 @@ async function shotReport(btn){
     [82,94,106].forEach(x=>{c.beginPath();c.moveTo(x,64);c.lineTo(x,74);c.stroke()});
     T('Kopi Kichiro',168,84,"700 54px "+HF,INK);
     T('Laporan penjualan · '+fmtD(d),168,128,"500 28px "+F,MUT);
-    rr(48,190,984,cardH,48,'#222421');
+    rr(48,190,984,cardH,48,'#121312');
     let y=230;
     T('Hasil penjualan',X,y+35,"700 40px "+HF,INK);
     y+=70;
@@ -679,11 +686,11 @@ async function shotReport(btn){
     T('TOTAL PENJUALAN',X+28,y+50,"700 26px "+F,'#E0DCD1');
     T(rp(total),X+CW-28,y+50,"700 42px "+HF,'#E0DCD1','right');
     y+=116;
-    rr(X,y,CW,88,24,'#2B2E2A');
+    rr(X,y,CW,88,24,'#1B1D1A');
     T('TOTAL CASH / TUNAI',X+28,y+44,"700 24px "+F,INK);
     T(rp(cash),X+CW-28,y+44,"700 34px "+HF,INK,'right');
     y+=104;
-    rr(X,y,CW,88,24,'#2B2E2A');
+    rr(X,y,CW,88,24,'#1B1D1A');
     T('TOTAL QRIS',X+28,y+44,"700 24px "+F,INK);
     T(rp(qris),X+CW-28,y+44,"700 34px "+HF,INK,'right');
     T('Dibuat dengan Kopi Kichiro',W/2,H-46,"500 22px "+F,MUT,'center');
